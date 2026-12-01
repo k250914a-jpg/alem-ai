@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>ALEM AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080817;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:20px;
+ border-bottom:1px solid #302943;
+}
+.logo{
+ font-size:27px;font-weight:bold;
+ background:linear-gradient(90deg,#bd75ff,#43ddff);
+ background-clip:text;color:transparent;
+}
+.profile{font-size:23px}
+main{max-width:850px;margin:auto;padding:25px 17px 100px}
+h1{font-size:30px;margin-bottom:10px}
+.subtitle{color:#aaa;line-height:1.6;margin-bottom:30px}
+h2{font-size:20px;margin-bottom:15px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:linear-gradient(145deg,#211b3a,#111020);
+ border:1px solid #383052;
+ border-radius:17px;padding:17px;
+ min-height:120px;cursor:pointer;
+}
+.card:active{background:#382958}
+.emoji{font-size:28px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:7px}
+.card p{font-size:12px;color:#aaa}
+.chat{
+ margin-top:28px;background:#17152a;
+ border:1px solid #383052;
+ border-radius:18px;padding:17px;
+}
+textarea{
+ width:100%;height:90px;
+ background:#25213b;color:white;
+ border:1px solid #40375d;
+ border-radius:12px;padding:13px;
+ font-size:15px;outline:none;
+}
+button{
+ border:0;background:linear-gradient(90deg,#9254ed,#477bf5);
+ color:white;padding:14px;border-radius:12px;
+ font-size:15px;cursor:pointer;
+}
+.send{width:100%;margin-top:10px}
+#result{margin-top:15px;line-height:1.6;white-space:pre-wrap}
+#file{display:none}
+.bottom{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#111020;border-top:1px solid #302943;
+ display:flex;justify-content:space-around;
+ padding:13px 5px;
+}
+.bottom div{text-align:center;color:#bbb;font-size:12px}
+.bottom span{display:block;font-size:21px;margin-bottom:4px}
+footer{text-align:center;color:#777;padding:20px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🌍 ALEM AI</div>
+ <div class="profile">👤</div>
+</header>
+
+<main>
+
+ <h1>Сәлем! 👋</h1>
+ <p class="subtitle">
+ Мен ALEM AI — сенің жеке жасанды интеллект көмекшіңмін.
+ Қандай тапсырма орындаймыз?
+ </p>
+
+ <h2>✨ Мүмкіндіктер</h2>
+
+ <div class="grid">
+
+  <div class="card" onclick="selectMode('ЖИ чат')">
+   <div class="emoji">🤖</div>
+   <h3>ЖИ чат</h3>
+   <p>Сұрақтарыңа жауап ал</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Фото жасау')">
+   <div class="emoji">🎨</div>
+   <h3>Фото жасау</h3>
+   <p>ЖИ суреттері</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Видео жасау')">
+   <div class="emoji">🎬</div>
+   <h3>Видео жасау</h3>
+   <p>ЖИ видеолары</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Фото өңдеу')">
+   <div class="emoji">🖼️</div>
+   <h3>Фото өңдеу</h3>
+   <p>Суретті өзгерту</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Фотодан видео')">
+   <div class="emoji">🎞️</div>
+   <h3>Фотодан видео</h3>
+   <p>Фотоға қозғалыс беру</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Дауыспен сөйлесу')">
+   <div class="emoji">🎙️</div>
+   <h3>Дауыспен сөйлесу</h3>
+   <p>Дауыстық көмекші</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Математика')">
+   <div class="emoji">➗</div>
+   <h3>Математика</h3>
+   <p>Есептерді шығару</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Құжаттар')">
+   <div class="emoji">📄</div>
+   <h3>Құжаттар</h3>
+   <p>PDF және Word</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Интернеттен іздеу')">
+   <div class="emoji">🌐</div>
+   <h3>Интернет</h3>
+   <p>Жаңалықтар мен ақпарат</p>
+  </div>
+
+  <div class="card" onclick="selectMode('Басқа тапсырмалар')">
+   <div class="emoji">⚡</div>
+   <h3>Басқа тапсырмалар</h3>
+   <p>Кез келген көмек</p>
+  </div>
+
+ </div>
+
+ <div class="chat">
+  <h2 id="mode">💬 ALEM AI чаты</h2>
+
+  <textarea id="question"
+   placeholder="Сұрағыңды осында жаз..."></textarea>
+
+  <div style="display:flex;gap:10px;margin-top:10px">
+   <label for="file" style="background:#292442;padding:12px;border-radius:10px;cursor:pointer">
+    📎
+   </label>
+   <input type="file" id="file" accept="image/*,.pdf,.doc,.docx">
+   <button style="flex:1" onclick="sendMessage()">Жіберу ➤</button>
+  </div>
+
+  <div id="result"></div>
+ </div>
+
+ <footer>© 2026 ALEM AI</footer>
+
+</main>
+
+<div class="bottom">
+ <div onclick="location.reload()"><span>🏠</span>Басты бет</div>
+ <div onclick="selectMode('ЖИ чат')"><span>🤖</span>Чат</div>
+ <div onclick="selectMode('Тарих')"><span>🕘</span>Тарих</div>
+ <div onclick="selectMode('Баптаулар')"><span>⚙️</span>Баптау</div>
+</div>
+
+<script>
+let currentMode="ЖИ чат";
+
+function selectMode(mode){
+ currentMode=mode;
+ document.getElementById("mode").innerText="✨ "+mode;
+ document.getElementById("question").focus();
+}
+
+function sendMessage(){
+ const q=document.getElementById("question").value.trim();
+ const result=document.getElementById("result");
+
+ if(!q){
+  result.innerText="Алдымен сұрағыңды жаз!";
+  return;
+ }
+
+ result.innerText=
+ "📩 Сұрауың: "+q+
+ "\n\nБөлім: "+currentMode+
+ "\n\nALEM AI әзірге интерфейс режимінде. Нағыз ЖИ қызметі Backend API қосылғаннан кейін жұмыс істейді.";
+}
+</script>
+
+</body>
+    </html>
