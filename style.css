@@ -1,0 +1,144 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080817;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #302943;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #bd75ff, #43ddff);
+  background-clip: text;
+  color: transparent;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 17px 100px;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: linear-gradient(145deg, #211b3a, #111020);
+  border: 1px solid #383052;
+  border-radius: 17px;
+  padding: 17px;
+  min-height: 120px;
+  cursor: pointer;
+}
+
+.card:active {
+  background: #382958;
+}
+
+.emoji {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.chat {
+  margin-top: 28px;
+  background: #17152a;
+  border: 1px solid #383052;
+  border-radius: 18px;
+  padding: 17px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  background: #25213b;
+  color: white;
+  border: 1px solid #40375d;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 15px;
+}
+
+button {
+  border: 0;
+  background: linear-gradient(90deg, #9254ed, #477bf5);
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.send {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111020;
+  border-top: 1px solid #302943;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px;
+}
+
+.bottom div {
+  text-align: center;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.bottom span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+@media (min-width: 650px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
